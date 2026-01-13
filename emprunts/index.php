@@ -28,6 +28,8 @@ $emprunts = $stmt->fetchAll();
 <a href="ajouter.php">➕ Nouvel emprunt</a>
 
 <table border="1" cellpadding="5">
+    <th>Action</th>
+
 <tr>
     <th>Étudiant</th>
     <th>Livre</th>
