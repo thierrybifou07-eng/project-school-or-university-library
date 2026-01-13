@@ -1,0 +1,80 @@
+<?php
+require_once '../config/database.php';
+
+// Étudiants
+$etudiants = $pdo->query("SELECT CodeEtudiant, Nom, Prenom FROM etudiant")->fetchAll();
+
+// Livres disponibles UNIQUEMENT
+$livres = $pdo->query("
+SELECT * FROM livre
+WHERE CodeLivre NOT IN (SELECT CodeLivre FROM emprunter)
+")->fetchAll();
+
+$erreur = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $etudiant = $_POST['etudiant'] ?? '';
+    $livre = $_POST['livre'] ?? '';
+    $date = date('Y-m-d');
+
+    if ($etudiant && $livre) {
+        $sql = "INSERT INTO emprunter VALUES (:e, :l, :d)";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([
+            ':e' => $etudiant,
+            ':l' => $livre,
+            ':d' => $date
+        ]);
+
+        header('Location: index.php');
+        exit;
+    } else {
+        $erreur = "Sélection invalide";
+    }
+}
+?>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Nouvel emprunt</title>
+</head>
+<body>
+
+<h1>Nouvel emprunt</h1>
+
+<?php if ($erreur): ?>
+<p style="color:red"><?= htmlspecialchars($erreur) ?></p>
+<?php endif; ?>
+
+<form method="post">
+    <label>Étudiant :</label><br>
+    <select name="etudiant" required>
+        <option value="">-- Choisir --</option>
+        <?php foreach ($etudiants as $e): ?>
+        <option value="<?= $e['CodeEtudiant'] ?>">
+            <?= htmlspecialchars($e['Nom'].' '.$e['Prenom']) ?>
+        </option>
+        <?php endforeach; ?>
+    </select>
+
+    <br><br>
+
+    <label>Livre disponible :</label><br>
+    <select name="livre" required>
+        <option value="">-- Choisir --</option>
+        <?php foreach ($livres as $l): ?>
+        <option value="<?= $l['CodeLivre'] ?>">
+            <?= htmlspecialchars($l['Titre']) ?>
+        </option>
+        <?php endforeach; ?>
+    </select>
+
+    <br><br>
+
+    <button type="submit">Emprunter</button>
+    <a href="index.php">Annuler</a>
+</form>
+
+</body>
+</html>
