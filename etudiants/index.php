@@ -41,10 +41,14 @@ $etudiants = $stmt->fetchAll();
                 <td><?= htmlspecialchars($etudiant['Adresse']) ?></td>
                 <td><?= htmlspecialchars($etudiant['Classe']) ?></td>
                 <td>
+                    <a href="modifier.php?id=<?= $etudiant['CodeEtudiant'] ?>">✏️ Modifier</a>
+                    |
                     <a href="supprimer.php?id=<?= $etudiant['CodeEtudiant'] ?>"
                         onclick="return confirm('Voulez-vous vraiment supprimer cet étudiant ?');">
                         🗑️ Supprimer
                     </a>
+                </td>
+
                 </td>
             </tr>
 
