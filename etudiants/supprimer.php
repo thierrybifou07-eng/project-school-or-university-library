@@ -1,0 +1,16 @@
+<?php
+require_once '../config/database.php';
+
+if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
+    die('ID invalide');
+}
+
+$id = (int) $_GET['id'];
+
+$sql = "DELETE FROM etudiant WHERE CodeEtudiant = :id";
+$stmt = $pdo->prepare($sql);
+$stmt->execute([':id' => $id]);
+
+// Redirection (même remarque que précédemment, on avance)
+header('Location: index.php');
+exit;
