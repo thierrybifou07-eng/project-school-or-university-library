@@ -1,0 +1,45 @@
+<?php
+require_once '../config/database.php';
+
+// Récupération des étudiants
+$sql = "SELECT * FROM etudiant ORDER BY Nom, Prenom";
+$stmt = $pdo->prepare($sql);
+$stmt->execute();
+$etudiants = $stmt->fetchAll();
+?>
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des étudiants</title>
+</head>
+<body>
+
+<h1>Liste des étudiants</h1>
+
+<a href="ajouter.php">➕ Ajouter un étudiant</a>
+
+<table border="1" cellpadding="5" cellspacing="0">
+    <tr>
+        <th>Code</th>
+        <th>Nom</th>
+        <th>Prénom</th>
+        <th>Adresse</th>
+        <th>Classe</th>
+    </tr>
+
+    <?php foreach ($etudiants as $etudiant): ?>
+        <tr>
+            <td><?= htmlspecialchars($etudiant['CodeEtudiant']) ?></td>
+            <td><?= htmlspecialchars($etudiant['Nom']) ?></td>
+            <td><?= htmlspecialchars($etudiant['Prenom']) ?></td>
+            <td><?= htmlspecialchars($etudiant['Adresse']) ?></td>
+            <td><?= htmlspecialchars($etudiant['Classe']) ?></td>
+        </tr>
+    <?php endforeach; ?>
+
+</table>
+
+</body>
+</html>
