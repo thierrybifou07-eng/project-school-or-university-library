@@ -26,49 +26,53 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         // Redirection après succès (bonne pratique)
         header('Location: index.php');
-        exit;
+        exit();
     }
 }
 ?>
 
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <title>Ajouter un étudiant</title>
 </head>
+
 <body>
 
-<h1>Ajouter un étudiant</h1>
+    <h1>Ajouter un étudiant</h1>
 
-<?php if ($erreur): ?>
-    <p style="color:red"><?= htmlspecialchars($erreur) ?></p>
-<?php endif; ?>
+    <?php if ($erreur): ?>
+        <p style="color:red"><?= htmlspecialchars($erreur) ?></p>
+    <?php endif; ?>
 
-<form method="post">
-    <p>
-        <label>Nom :</label><br>
-        <input type="text" name="nom" required>
-    </p>
+    <form method="post" action="ajouter.php">
 
-    <p>
-        <label>Prénom :</label><br>
-        <input type="text" name="prenom" required>
-    </p>
+        <p>
+            <label>Nom :</label><br>
+            <input type="text" name="nom" required>
+        </p>
 
-    <p>
-        <label>Adresse :</label><br>
-        <input type="text" name="adresse">
-    </p>
+        <p>
+            <label>Prénom :</label><br>
+            <input type="text" name="prenom" required>
+        </p>
 
-    <p>
-        <label>Classe :</label><br>
-        <input type="text" name="classe">
-    </p>
+        <p>
+            <label>Adresse :</label><br>
+            <input type="text" name="adresse">
+        </p>
 
-    <button type="submit">Enregistrer</button>
-    <a href="index.php">Annuler</a>
-</form>
+        <p>
+            <label>Classe :</label><br>
+            <input type="text" name="classe">
+        </p>
+
+        <button type="submit">Enregistrer</button>
+        <a href="index.php">Annuler</a>
+    </form>
 
 </body>
+
 </html>
