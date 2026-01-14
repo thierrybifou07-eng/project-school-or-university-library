@@ -34,10 +34,10 @@ $etudiants = $stmt->fetchAll();
                 <td><?= htmlspecialchars($etudiant['Adresse']) ?></td>
                 <td><?= htmlspecialchars($etudiant['Classe']) ?></td>
                 <td>
-                    <a href="modifier.php?id=<?= $etudiant['CodeEtudiant'] ?>">✏️ Modifier</a>
-                    |
+                    <a href="modifier.php?id=<?= $etudiant['CodeEtudiant'] ?>" class="btn btn-warning mx-2">✏️ Modifier</a>
+                    
                     <a href="supprimer.php?id=<?= $etudiant['CodeEtudiant'] ?>"
-                        onclick="return confirm('Voulez-vous vraiment supprimer cet étudiant ?');">
+                        onclick="return confirm('Voulez-vous vraiment supprimer cet étudiant ?');" class="btn btn-danger m-2">
                         🗑️ Supprimer
                     </a>
                 </td>

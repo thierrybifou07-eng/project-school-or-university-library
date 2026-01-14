@@ -67,8 +67,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <input type="date" name="date_edition" value="<?= htmlspecialchars($livre['DateEdition']) ?>">
     </p>
 
-    <button type="submit">Enregistrer</button>
-    <a href="index.php">Annuler</a>
+    <button type="submit" class="btn btn-success">Enregistrer</button>
+    <a href="index.php" class="btn btn-secondary">Annuler</a>
 </form>
 
 <?php require_once __DIR__ . '/../partials/footer.php'; ?>

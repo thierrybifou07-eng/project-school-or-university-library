@@ -67,8 +67,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <br><br>
 
-    <button type="submit">Emprunter</button>
-    <a href="index.php">Annuler</a>
+    <button type="submit" class="btn btn-success">Emprunter</button>
+    <a href="index.php" class="btn btn-secondary">Annuler</a>
 </form>
 
 <?php require_once __DIR__ . '/../partials/footer.php'; ?>

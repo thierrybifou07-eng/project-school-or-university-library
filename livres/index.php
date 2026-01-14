@@ -11,7 +11,7 @@ $livres = $stmt->fetchAll();
 
 <h1>Liste des livres</h1>
 
-<a href="ajouter.php">➕ Ajouter un livre</a>
+<a href="ajouter.php" class="btn btn-primary mb-3">➕ Ajouter un livre</a>
 
 <table class="table table-bordered">
     <tr>
@@ -29,10 +29,10 @@ $livres = $stmt->fetchAll();
             <td><?= htmlspecialchars($livre['Auteur']) ?></td>
             <td><?= htmlspecialchars($livre['DateEdition']) ?></td>
             <td>
-                <a href="modifier.php?id=<?= $livre['CodeLivre'] ?>">✏️ Modifier</a>
-                |
+                <a href="modifier.php?id=<?= $livre['CodeLivre'] ?>" class="btn btn-warning mx-3">✏️ Modifier</a>
+                
                 <a href="supprimer.php?id=<?= $livre['CodeLivre'] ?>"
-                   onclick="return confirm('Voulez-vous vraiment supprimer ce livre ?');">
+                   onclick="return confirm('Voulez-vous vraiment supprimer ce livre ?');" class="btn btn-danger m-2">
                    🗑️ Supprimer
                 </a>
             </td>

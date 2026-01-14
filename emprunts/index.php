@@ -24,7 +24,7 @@ $emprunts = $stmt->fetchAll();
 
 <h1>Emprunts en cours</h1>
 
-<a href="ajouter.php">➕ Nouvel emprunt</a>
+<a href="ajouter.php" class="btn btn-primary mb-3">➕ Nouvel emprunt</a>
 
 <table class="table table-bordered">
     <tr>
@@ -41,7 +41,7 @@ $emprunts = $stmt->fetchAll();
             <td><?= htmlspecialchars($em['Titre'] . ' — ' . $em['Auteur']) ?></td>
             <td><?= htmlspecialchars($em['DateEmprunt']) ?></td>
             <td>
-                <a href="retour.php?e=<?= $em['CodeEtudiant'] ?>&l=<?= $em['CodeLivre'] ?>"
+                <a href="retour.php?e=<?= $em['CodeEtudiant'] ?>&l=<?= $em['CodeLivre'] ?>" class="btn btn-success mb-3"
                    onclick="return confirm('Confirmer le retour du livre ?');">
                    🔁 Retour
                 </a>
