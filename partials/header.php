@@ -12,6 +12,17 @@
 <body>
 
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+<?php if (isset($_SESSION['user'])): ?>
+    <span class="navbar-text text-white me-3">
+        👤 <?= htmlspecialchars($_SESSION['user']['username']) ?>
+    </span>
+    <a class="nav-link" href="<?= BASE_URL ?>/auth/logout.php">Déconnexion</a>
+<?php else: ?>
+    <a class="nav-link" href="<?= BASE_URL ?>/auth/login.php">Connexion</a>
+<?php endif; ?>
+
+
     <div class="container">
         <a class="navbar-brand" href="<?= BASE_URL ?>/">📚 Biblio</a>
         <div class="navbar-nav">
