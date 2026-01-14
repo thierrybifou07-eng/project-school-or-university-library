@@ -1,6 +1,11 @@
 <?php
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../partials/header.php';
+?>
+    <h1>Liste des étudiants</h1>
+
+    <a href="ajouter.php" class="btn btn-primary mb-3">➕ Ajouter un étudiant</a>
+<?php
 // Récupération des étudiants
 $sql = "SELECT * FROM etudiant ORDER BY Nom, Prenom";
 $stmt = $pdo->prepare($sql);
@@ -8,11 +13,9 @@ $stmt->execute();
 $etudiants = $stmt->fetchAll();
 ?>
 <!-- CONTENU HTML DE LA PAGE UNIQUEMENT -->
-    <h1>Liste des étudiants</h1>
 
-    <a href="ajouter.php">➕ Ajouter un étudiant</a>
 
-    <table border="1" cellpadding="5" cellspacing="0">
+    <table class="table table-bordered" >
         <tr>
             <th>Code</th>
             <th>Nom</th>

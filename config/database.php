@@ -1,8 +1,5 @@
 <?php
 // config/database.php
-
-require_once __DIR__ . '/bootstrap.php';
-
 try {
     $pdo = new PDO(
         'mysql:host=localhost;dbname=biblio;charset=utf8mb4',
