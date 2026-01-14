@@ -1,4 +1,11 @@
 <?php
-require_once 'config/database.php';
+require_once __DIR__ . '/config/database.php';
+?>
 
-echo "<h1>Connexion à la base réussie ✅</h1>";
+<h1>Projet Biblio OK</h1>
+
+<ul>
+    <li><a href="<?= BASE_URL ?>/etudiants/index.php">Étudiants</a></li>
+    <li><a href="<?= BASE_URL ?>/livres/index.php">Livres</a></li>
+    <li><a href="<?= BASE_URL ?>/emprunts/index.php">Emprunts</a></li>
+</ul>

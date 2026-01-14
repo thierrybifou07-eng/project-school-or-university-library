@@ -1,5 +1,7 @@
 <?php
-require_once ROOT_PATH . '/config/bootstrap.php';
+// config/database.php
+
+require_once __DIR__ . '/bootstrap.php';
 
 try {
     $pdo = new PDO(
