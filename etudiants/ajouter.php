@@ -1,10 +1,10 @@
 <?php
-require_once '../config/database.php';
+require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../partials/header.php';
 
 $erreur = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-
     $nom = trim($_POST['nom'] ?? '');
     $prenom = trim($_POST['prenom'] ?? '');
     $adresse = trim($_POST['adresse'] ?? '');
@@ -15,7 +15,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $sql = "INSERT INTO etudiant (Nom, Prenom, Adresse, Classe)
                 VALUES (:nom, :prenom, :adresse, :classe)";
-
         $stmt = $pdo->prepare($sql);
         $stmt->execute([
             ':nom' => $nom,
@@ -24,55 +23,41 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ':classe' => $classe
         ]);
 
-        // Redirection après succès (bonne pratique)
         header('Location: index.php');
-        exit();
+        exit;
     }
 }
 ?>
 
-<!DOCTYPE html>
-<html lang="fr">
+<h1>Ajouter un étudiant</h1>
 
-<head>
-    <meta charset="UTF-8">
-    <title>Ajouter un étudiant</title>
-</head>
+<?php if ($erreur): ?>
+    <p class="text-danger"><?= htmlspecialchars($erreur) ?></p>
+<?php endif; ?>
 
-<body>
+<form method="post">
+    <div class="mb-3">
+        <label class="form-label">Nom</label>
+        <input class="form-control" type="text" name="nom" required>
+    </div>
 
-    <h1>Ajouter un étudiant</h1>
+    <div class="mb-3">
+        <label class="form-label">Prénom</label>
+        <input class="form-control" type="text" name="prenom" required>
+    </div>
 
-    <?php if ($erreur): ?>
-        <p style="color:red"><?= htmlspecialchars($erreur) ?></p>
-    <?php endif; ?>
+    <div class="mb-3">
+        <label class="form-label">Adresse</label>
+        <input class="form-control" type="text" name="adresse">
+    </div>
 
-    <form method="post" action="ajouter.php">
+    <div class="mb-3">
+        <label class="form-label">Classe</label>
+        <input class="form-control" type="text" name="classe">
+    </div>
 
-        <p>
-            <label>Nom :</label><br>
-            <input type="text" name="nom" required>
-        </p>
+    <button class="btn btn-success">Enregistrer</button>
+    <a class="btn btn-secondary" href="index.php">Annuler</a>
+</form>
 
-        <p>
-            <label>Prénom :</label><br>
-            <input type="text" name="prenom" required>
-        </p>
-
-        <p>
-            <label>Adresse :</label><br>
-            <input type="text" name="adresse">
-        </p>
-
-        <p>
-            <label>Classe :</label><br>
-            <input type="text" name="classe">
-        </p>
-
-        <button type="submit">Enregistrer</button>
-        <a href="index.php">Annuler</a>
-    </form>
-
-</body>
-
-</html>
+<?php require_once __DIR__ . '/../partials/footer.php'; ?>

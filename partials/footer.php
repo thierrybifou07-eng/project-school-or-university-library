@@ -1,5 +1,6 @@
 </div> <!-- /.container -->
 
-<script src="js/bootstrap.bundle.min.js"></script>
+<script src="<?= BASE_URL ?>/partials/js/bootstrap.bundle.min.js"></script>
+</script>
 </body>
 </html>

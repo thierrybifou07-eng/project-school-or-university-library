@@ -1,24 +1,13 @@
 <?php
 require_once __DIR__ . '/../config/database.php';
-
-
+require_once __DIR__ . '/../partials/header.php';
 // Récupération des étudiants
 $sql = "SELECT * FROM etudiant ORDER BY Nom, Prenom";
 $stmt = $pdo->prepare($sql);
 $stmt->execute();
 $etudiants = $stmt->fetchAll();
 ?>
-
-<!DOCTYPE html>
-<html lang="fr">
-
-<head>
-    <meta charset="UTF-8">
-    <title>Liste des étudiants</title>
-</head>
-
-<body>
-
+<!-- CONTENU HTML DE LA PAGE UNIQUEMENT -->
     <h1>Liste des étudiants</h1>
 
     <a href="ajouter.php">➕ Ajouter un étudiant</a>
@@ -57,6 +46,4 @@ $etudiants = $stmt->fetchAll();
 
     </table>
 
-</body>
-
-</html>
+<?php require_once __DIR__ . '/../partials/footer.php'; ?>

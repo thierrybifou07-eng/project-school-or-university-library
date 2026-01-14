@@ -5,7 +5,8 @@
     <title>Biblio</title>
 
     <!-- Bootstrap CSS -->
-    <link href="css/bootstrap.min.css" rel="stylesheet">
+<link href="<?= BASE_URL ?>/partials/css/bootstrap.min.css" rel="stylesheet">
+
 
     <!-- Mon CSS -->
     <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/style.css">
