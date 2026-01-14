@@ -1,5 +1,6 @@
 <?php
 require_once '../config/database.php';
+require_once __DIR__ . '/../partials/header.php';
 
 $sql = "
 SELECT 
@@ -21,19 +22,11 @@ $stmt->execute();
 $emprunts = $stmt->fetchAll();
 ?>
 
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Emprunts</title>
-</head>
-<body>
-
 <h1>Emprunts en cours</h1>
 
 <a href="ajouter.php">➕ Nouvel emprunt</a>
 
-<table border="1" cellpadding="5">
+<table class="table table-bordered">
     <tr>
         <th>Étudiant</th>
         <th>Livre</th>
@@ -57,5 +50,5 @@ $emprunts = $stmt->fetchAll();
     <?php endforeach; ?>
 </table>
 
-</body>
-</html>
+<?php require_once __DIR__ . '/../partials/footer.php'; ?>
+

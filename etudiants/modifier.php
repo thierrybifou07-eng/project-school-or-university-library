@@ -1,5 +1,6 @@
 <?php
 require_once '../config/database.php';
+require_once __DIR__ . '/../partials/header.php';
 
 if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
     die('ID invalide');
@@ -56,13 +57,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Modifier un étudiant</title>
-</head>
-<body>
 
 <h1>Modifier un étudiant</h1>
 
@@ -95,5 +89,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <a href="index.php">Annuler</a>
 </form>
 
-</body>
-</html>
+<?php require_once __DIR__ . '/../partials/footer.php'; ?>

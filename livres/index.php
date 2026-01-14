@@ -1,5 +1,6 @@
 <?php
 require_once '../config/database.php';
+require_once __DIR__ . '/../partials/header.php';
 
 // Récupération des livres
 $sql = "SELECT * FROM livre ORDER BY Titre";
@@ -8,19 +9,11 @@ $stmt->execute();
 $livres = $stmt->fetchAll();
 ?>
 
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Liste des livres</title>
-</head>
-<body>
-
 <h1>Liste des livres</h1>
 
 <a href="ajouter.php">➕ Ajouter un livre</a>
 
-<table border="1" cellpadding="5" cellspacing="0">
+<table class="table table-bordered">
     <tr>
         <th>Code</th>
         <th>Titre</th>
@@ -48,5 +41,4 @@ $livres = $stmt->fetchAll();
 
 </table>
 
-</body>
-</html>
+<?php require_once __DIR__ . '/../partials/footer.php'; ?>

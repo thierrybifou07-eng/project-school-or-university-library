@@ -1,5 +1,6 @@
 <?php
 require_once '../config/database.php';
+require_once __DIR__ . '/../partials/header.php';
 
 // Étudiants
 $etudiants = $pdo->query("SELECT CodeEtudiant, Nom, Prenom FROM etudiant")->fetchAll();
@@ -33,13 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 ?>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<title>Nouvel emprunt</title>
-</head>
-<body>
+
 
 <h1>Nouvel emprunt</h1>
 
@@ -76,5 +71,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <a href="index.php">Annuler</a>
 </form>
 
-</body>
-</html>
+<?php require_once __DIR__ . '/../partials/footer.php'; ?>

@@ -1,5 +1,6 @@
 <?php
 require_once '../config/database.php';
+require_once __DIR__ . '/../partials/header.php';
 
 $erreur = '';
 
@@ -29,14 +30,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Ajouter un livre</title>
-</head>
-<body>
-
 <h1>Ajouter un livre</h1>
 
 <?php if ($erreur): ?>
@@ -63,5 +56,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <a href="index.php">Annuler</a>
 </form>
 
-</body>
-</html>
+<?php require_once __DIR__ . '/../partials/footer.php'; ?>

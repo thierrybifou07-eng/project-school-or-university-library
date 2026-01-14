@@ -1,5 +1,6 @@
 <?php
 require_once '../config/database.php';
+require_once __DIR__ . '/../partials/header.php';
 
 if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
     die('ID invalide');
@@ -45,13 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 ?>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Modifier un livre</title>
-</head>
-<body>
+
 <h1>Modifier un livre</h1>
 
 <?php if ($erreur): ?>
@@ -75,5 +70,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <button type="submit">Enregistrer</button>
     <a href="index.php">Annuler</a>
 </form>
-</body>
-</html>
+
+<?php require_once __DIR__ . '/../partials/footer.php'; ?>
+

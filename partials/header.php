@@ -24,7 +24,7 @@
 
 
     <div class="container">
-        <a class="navbar-brand" href="<?= BASE_URL ?>/">📚 Biblio</a>
+        <a class="navbar-brand" href="<?= BASE_URL ?>/">📚 Bibliothèque📖</a>
         <div class="navbar-nav">
             <a class="nav-link" href="<?= BASE_URL ?>/etudiants/index.php">Étudiants</a>
             <a class="nav-link" href="<?= BASE_URL ?>/livres/index.php">Livres</a>
