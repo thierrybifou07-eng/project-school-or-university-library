@@ -1,6 +1,7 @@
 <?php
 require_once '../config/database.php';
 require_once __DIR__ . '/../partials/header.php';
+require_once __DIR__ . '/../auth/auth_check.php';
 
 // Étudiants
 $etudiants = $pdo->query("SELECT CodeEtudiant, Nom, Prenom FROM etudiant")->fetchAll();
