@@ -15,6 +15,7 @@ SELECT
 FROM emprunter em
 JOIN etudiant e ON em.CodeEtudiant = e.CodeEtudiant
 JOIN livre l ON em.CodeLivre = l.CodeLivre
+WHERE em.DateRetour IS NULL
 ORDER BY em.DateEmprunt DESC
 ";
 

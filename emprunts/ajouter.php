@@ -8,9 +8,15 @@ $etudiants = $pdo->query("SELECT CodeEtudiant, Nom, Prenom FROM etudiant")->fetc
 
 // Livres disponibles UNIQUEMENT
 $livres = $pdo->query("
-SELECT * FROM livre
-WHERE CodeLivre NOT IN (SELECT CodeLivre FROM emprunter)
+    SELECT *
+    FROM livre
+    WHERE CodeLivre NOT IN (
+        SELECT CodeLivre
+        FROM emprunter
+        WHERE DateRetour IS NULL
+    )
 ")->fetchAll();
+
 
 $erreur = '';
 
@@ -20,7 +26,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $date = date('Y-m-d');
 
     if ($etudiant && $livre) {
-        $sql = "INSERT INTO emprunter VALUES (:e, :l, :d)";
+        $sql = "
+        INSERT INTO emprunter (CodeEtudiant, CodeLivre, DateEmprunt, DateRetour)
+        VALUES (:e, :l, :d, NULL)
+        ";
         $stmt = $pdo->prepare($sql);
         $stmt->execute([
             ':e' => $etudiant,
