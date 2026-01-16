@@ -21,6 +21,22 @@ $livres = $pdo->query("
 
 $erreur = '';
 
+// Vérifier si le livre est déjà emprunté
+$check = $pdo->prepare("
+    SELECT COUNT(*) 
+    FROM emprunter
+    WHERE CodeLivre = :l
+      AND DateRetour IS NULL
+");
+$check->execute([':l' => $livre]);
+
+if ($check->fetchColumn() > 0) {
+    $erreur = "Ce livre est déjà emprunté.";
+} else {
+    // INSERT ici
+}
+
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $etudiant = $_POST['etudiant'] ?? '';
     $livre = $_POST['livre'] ?? '';
