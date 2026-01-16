@@ -29,13 +29,16 @@ $emprunts = $stmt->fetchAll();
 
 <a href="ajouter.php" class="btn btn-primary mb-3">➕ Nouvel emprunt</a>
 
-<table class="table table-bordered">
-    <tr>
-        <th>Étudiant</th>
-        <th>Livre</th>
-        <th>Date d’emprunt</th>
-        <th>Action</th>
-    </tr>
+<table class="table table-hover align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>Étudiant</th>
+            <th>Livre</th>
+            <th>Date</th>
+            <th class="text-center">Action</th>
+        </tr>
+    </thead>
+
 
     <!-- 🔁 LA BOUCLE EST ICI -->
     <?php foreach ($emprunts as $em): ?>
@@ -43,10 +46,14 @@ $emprunts = $stmt->fetchAll();
             <td><?= htmlspecialchars($em['Nom'] . ' ' . $em['Prenom']) ?></td>
             <td><?= htmlspecialchars($em['Titre'] . ' — ' . $em['Auteur']) ?></td>
             <td><?= htmlspecialchars($em['DateEmprunt']) ?></td>
+
             <td>
-                <a href="retour.php?e=<?= $em['CodeEtudiant'] ?>&l=<?= $em['CodeLivre'] ?>" class="btn btn-success mb-3"
-                   onclick="return confirm('Confirmer le retour du livre ?');">
-                   🔁 Retour
+                <span class="badge bg-warning text-dark p-2">
+                    En cours
+                </span>
+                <a href="retour.php?e=<?= $em['CodeEtudiant'] ?>&l=<?= $em['CodeLivre'] ?>" class="btn btn-success btn-sm text-center"
+                    onclick="return confirm('Confirmer le retour du livre ?');">
+                    🔁 Retour
                 </a>
             </td>
         </tr>
@@ -54,4 +61,3 @@ $emprunts = $stmt->fetchAll();
 </table>
 
 <?php require_once __DIR__ . '/../partials/footer.php'; ?>
-

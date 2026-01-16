@@ -15,14 +15,14 @@ $livres = $stmt->fetchAll();
 
 <a href="ajouter.php" class="btn btn-primary mb-3">➕ Ajouter un livre</a>
 
-<table class="table table-bordered">
-    <tr>
+<table class="table table-hover align-middle">
+    <thead class="table-dark">
         <th>Code</th>
         <th>Titre</th>
         <th>Auteur</th>
         <th>Date d'édition</th>
-        <th>Actions</th>
-    </tr>
+        <th class="text-end">Actions</th>
+    </thead>
 
     <?php foreach ($livres as $livre): ?>
         <tr>

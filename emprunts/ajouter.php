@@ -78,6 +78,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $erreur = "Sélection invalide";
     }
 }
+
+$_SESSION['flash'] = [
+  'type' => 'success',
+  'message' => 'Emprunt enregistré avec succès'
+];
+
+
 ?>
 
 
@@ -87,9 +94,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <p style="color:red"><?= htmlspecialchars($erreur) ?></p>
 <?php endif; ?>
 
-<form method="post">
-    <label>Étudiant :</label><br>
-    <select name="etudiant" required>
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h5 class="card-title mb-3">📕 Nouvel emprunt</h5>
+
+    <form method="post">
+      <div class="mb-3">
+        <label class="form-label">Étudiant</label>
+        <select class="form-select" name="etudiant" required>
+
         <option value="">-- Choisir --</option>
         <?php foreach ($etudiants as $e): ?>
             <option value="<?= $e['CodeEtudiant'] ?>">
