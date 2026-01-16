@@ -9,6 +9,18 @@ if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
 
 $id = (int) $_GET['id'];
 
+$check = $pdo->prepare("
+    SELECT COUNT(*) 
+    FROM emprunter
+    WHERE CodeEtudiant = :e
+      AND DateRetour IS NULL
+");
+$check->execute([':e' => $id]);
+
+if ($check->fetchColumn() > 0) {
+    die("Impossible : étudiant avec emprunt actif.");
+}
+
 $sql = "DELETE FROM etudiant WHERE CodeEtudiant = :id";
 $stmt = $pdo->prepare($sql);
 $stmt->execute([':id' => $id]);

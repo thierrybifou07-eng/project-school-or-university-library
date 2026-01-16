@@ -21,21 +21,6 @@ $livres = $pdo->query("
 
 $erreur = '';
 
-// Vérifier si le livre est déjà emprunté
-$check = $pdo->prepare("
-    SELECT COUNT(*) 
-    FROM emprunter
-    WHERE CodeLivre = :l
-      AND DateRetour IS NULL
-");
-$check->execute([':l' => $livre]);
-
-if ($check->fetchColumn() > 0) {
-    $erreur = "Ce livre est déjà emprunté.";
-} else {
-    // INSERT ici
-}
-
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $etudiant = $_POST['etudiant'] ?? '';
@@ -43,6 +28,39 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $date = date('Y-m-d');
 
     if ($etudiant && $livre) {
+
+        // Vérifier si le livre est déjà emprunté
+        $check = $pdo->prepare("
+    SELECT COUNT(*) 
+    FROM emprunter
+    WHERE CodeLivre = :l
+      AND DateRetour IS NULL
+");
+        $check->execute([':l' => $livre]);
+
+        if ($check->fetchColumn() > 0) {
+            $erreur = "Ce livre est déjà emprunté.";
+        } else {
+            // INSERT ici
+        }
+
+        $check2 = $pdo->prepare("
+    SELECT COUNT(*) 
+    FROM emprunter
+    WHERE CodeLivre = :l
+      AND CodeEtudiant = :e
+      AND DateRetour IS NULL
+");
+        $check2->execute([
+            ':l' => $livre,
+            ':e' => $etudiant
+        ]);
+
+        if ($check2->fetchColumn() > 0) {
+            $erreur = "Cet étudiant a déjà ce livre.";
+        }
+
+
         $sql = "
         INSERT INTO emprunter (CodeEtudiant, CodeLivre, DateEmprunt, DateRetour)
         VALUES (:e, :l, :d, NULL)
@@ -66,7 +84,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <h1>Nouvel emprunt</h1>
 
 <?php if ($erreur): ?>
-<p style="color:red"><?= htmlspecialchars($erreur) ?></p>
+    <p style="color:red"><?= htmlspecialchars($erreur) ?></p>
 <?php endif; ?>
 
 <form method="post">
@@ -74,9 +92,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <select name="etudiant" required>
         <option value="">-- Choisir --</option>
         <?php foreach ($etudiants as $e): ?>
-        <option value="<?= $e['CodeEtudiant'] ?>">
-            <?= htmlspecialchars($e['Nom'].' '.$e['Prenom']) ?>
-        </option>
+            <option value="<?= $e['CodeEtudiant'] ?>">
+                <?= htmlspecialchars($e['Nom'] . ' ' . $e['Prenom']) ?>
+            </option>
         <?php endforeach; ?>
     </select>
 
@@ -86,9 +104,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <select name="livre" required>
         <option value="">-- Choisir --</option>
         <?php foreach ($livres as $l): ?>
-        <option value="<?= $l['CodeLivre'] ?>">
-            <?= htmlspecialchars($l['Titre']) ?>
-        </option>
+            <option value="<?= $l['CodeLivre'] ?>">
+                <?= htmlspecialchars($l['Titre']) ?>
+            </option>
         <?php endforeach; ?>
     </select>
 
