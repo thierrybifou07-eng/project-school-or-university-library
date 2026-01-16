@@ -1,7 +1,8 @@
 <?php
+require_once __DIR__ . '/../auth/auth_check.php';
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../partials/header.php';
-require_once __DIR__ . '/../auth/auth_check.php';
+
 ?>
     <h1>Liste des étudiants</h1>
 

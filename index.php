@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/auth/auth_check.php';
 require_once __DIR__ . '/config/bootstrap.php';
 require_once __DIR__ . '/partials/header.php';
 ?>

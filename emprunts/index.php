@@ -1,7 +1,8 @@
 <?php
+require_once __DIR__ . '/../auth/auth_check.php';
 require_once '../config/database.php';
 require_once __DIR__ . '/../partials/header.php';
-require_once __DIR__ . '/../auth/auth_check.php';
+
 
 $sql = "
 SELECT 
