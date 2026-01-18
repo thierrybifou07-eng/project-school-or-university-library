@@ -1,0 +1,155 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.bg-public {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.auth-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.auth-box {
+    background: rgba(255,255,255,0.95);
+    padding: 2.5rem;
+    width: 360px;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0,0,0,.3);
+    animation: floatIn 0.8s ease;
+}
+
+.auth-box h1 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.auth-box input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 1rem;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+}
+
+.auth-box button {
+    padding: 10px;
+}
+
+@keyframes floatIn {
+    from {
+        transform: translateY(40px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+.fade-up {
+    animation: fadeUp 0.6s ease forwards;
+}
+
+.fade-down {
+    animation: fadeDown 0.6s ease forwards;
+}
+
+.fade-zoom {
+    animation: fadeZoom 0.6s ease forwards;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeZoom {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
+}
+.foraction{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+    .footbootom {
+      position: static; /* footer suit le flux normal */
+      width: 100%;
+      z-index: 10;
+      background: transparent;
+      padding-top: 10px;
+      padding-bottom: 10px;
+      margin-top: 20px;
+    }
+
+/* make the main content expand to push footer down when needed */
+#page-content {
+    flex: 1 0 auto;
+}
+
+    .text_zoom {
+      animation: fadeZoom 1s ease-out;
+
+    }
+
+    .table_student {
+      animation: fadeZoom 1s ease-out;
+
+    }
+
+    .text_student {
+      animation: fadeSide 1s ease-out;
+
+    }
+
+    @keyframes fadeZoom {
+      from {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(30px);
+
+      }
+    }
+
+    @keyframes fadeSide {
+      from {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }

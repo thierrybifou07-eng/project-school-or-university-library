@@ -1,7 +1,10 @@
 <?php
-require_once __DIR__ . '/../auth/auth_check.php';
-require_once '../config/database.php';
-
+require_once __DIR__ . '/../config/bootstrap.php';
+require_once __DIR__ . '/../config/database.php';
+if (!isset($_SESSION['user'])) {
+    header('Location: ' . BASE_URL . '/dashboard.php');
+    exit;
+}
 
 if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
     die('ID invalide');
@@ -25,6 +28,6 @@ if ($check->fetchColumn() > 0) {
 $sql = "DELETE FROM livre WHERE CodeLivre = :id";
 $stmt = $pdo->prepare($sql);
 $stmt->execute([':id' => $id]);
-
+set_flash('Livre supprimé', 'success');
 header('Location: index.php');
 exit;

@@ -1,8 +1,10 @@
 <?php
-require_once __DIR__ . '/../auth/auth_check.php';
 require_once '../config/database.php';
 require_once __DIR__ . '/../partials/header.php';
-
+if (!isset($_SESSION['user'])) {
+    header('Location: ' . BASE_URL . '/dashboard.php');
+    exit;
+}
 
 $erreur = '';
 
@@ -25,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ':dateEdition' => $dateEdition
         ]);
 
-        // Redirection volontairement simple (on s'en fout pour l’instant)
+        set_flash('Livre ajouté avec succès', 'success');
         header('Location: index.php');
         exit;
     }

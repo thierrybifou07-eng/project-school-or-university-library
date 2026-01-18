@@ -1,5 +1,4 @@
 <?php
-require_once __DIR__ . '/../auth/auth_check.php';
 require_once '../config/database.php';
 require_once __DIR__ . '/../partials/header.php';
 
@@ -25,11 +24,12 @@ $stmt->execute();
 $emprunts = $stmt->fetchAll();
 ?>
 
-<h1>Emprunts en cours</h1>
+<h1 class="text_student">Emprunts en cours</h1>
+<div class="fade-zoom">
+    <a href="ajouter.php" class="btn btn-primary mb-3">➕ Nouvel emprunt</a>
+</div>
 
-<a href="ajouter.php" class="btn btn-primary mb-3">➕ Nouvel emprunt</a>
-
-<table class="table table-hover align-middle">
+<table class="table table-hover align-middle table-bordered fade-zoom">
     <thead class="table-dark">
         <tr>
             <th>Étudiant</th>
@@ -47,11 +47,11 @@ $emprunts = $stmt->fetchAll();
             <td><?= htmlspecialchars($em['Titre'] . ' — ' . $em['Auteur']) ?></td>
             <td><?= htmlspecialchars($em['DateEmprunt']) ?></td>
 
-            <td>
+            <td class="foraction">
                 <span class="badge bg-warning text-dark p-2">
                     En cours
                 </span>
-                <a href="retour.php?e=<?= $em['CodeEtudiant'] ?>&l=<?= $em['CodeLivre'] ?>" class="btn btn-success btn-sm text-center"
+                <a href="retour.php?e=<?= $em['CodeEtudiant'] ?>&l=<?= $em['CodeLivre'] ?>" class="btn btn-outline-success btn-sm text-center"
                     onclick="return confirm('Confirmer le retour du livre ?');">
                     🔁 Retour
                 </a>
@@ -59,5 +59,9 @@ $emprunts = $stmt->fetchAll();
         </tr>
     <?php endforeach; ?>
 </table>
-
+<span class="d-block text-center">
+    <a href="historique.php" class="text_student btn btn-outline-secondary my-3">
+        📜 Historique des emprunts
+    </a>
+    </span>
 <?php require_once __DIR__ . '/../partials/footer.php'; ?>

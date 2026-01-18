@@ -1,8 +1,10 @@
 <?php
-require_once __DIR__ . '/../auth/auth_check.php';
 require_once '../config/database.php';
 require_once __DIR__ . '/../partials/header.php';
-
+if (!isset($_SESSION['user'])) {
+    header('Location: ' . BASE_URL . '/dashboard.php');
+    exit;
+}
 
 // Étudiants
 $etudiants = $pdo->query("SELECT CodeEtudiant, Nom, Prenom FROM etudiant")->fetchAll();
@@ -72,6 +74,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ':d' => $date
         ]);
 
+        set_flash('Emprunt enregistré avec succès', 'success');
         header('Location: index.php');
         exit;
     } else {
@@ -79,10 +82,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$_SESSION['flash'] = [
-  'type' => 'success',
-  'message' => 'Emprunt enregistré avec succès'
-];
 
 
 ?>
@@ -95,38 +94,38 @@ $_SESSION['flash'] = [
 <?php endif; ?>
 
 <div class="card shadow-sm">
-  <div class="card-body">
-    <h5 class="card-title mb-3">📕 Nouvel emprunt</h5>
+    <div class="card-body">
+        <h5 class="card-title mb-3">📕 Nouvel emprunt</h5>
 
-    <form method="post">
-      <div class="mb-3">
-        <label class="form-label">Étudiant</label>
-        <select class="form-select" name="etudiant" required>
+        <form method="post">
+            <div class="mb-3">
+                <label class="form-label">Étudiant</label>
+                <select class="form-select" name="etudiant" required>
 
-        <option value="">-- Choisir --</option>
-        <?php foreach ($etudiants as $e): ?>
-            <option value="<?= $e['CodeEtudiant'] ?>">
-                <?= htmlspecialchars($e['Nom'] . ' ' . $e['Prenom']) ?>
-            </option>
-        <?php endforeach; ?>
-    </select>
+                    <option value="">-- Choisir --</option>
+                    <?php foreach ($etudiants as $e): ?>
+                        <option value="<?= $e['CodeEtudiant'] ?>">
+                            <?= htmlspecialchars($e['Nom'] . ' ' . $e['Prenom']) ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
 
-    <br><br>
+                <br><br>
 
-    <label>Livre disponible :</label><br>
-    <select name="livre" required>
-        <option value="">-- Choisir --</option>
-        <?php foreach ($livres as $l): ?>
-            <option value="<?= $l['CodeLivre'] ?>">
-                <?= htmlspecialchars($l['Titre']) ?>
-            </option>
-        <?php endforeach; ?>
-    </select>
+                <label>Livre disponible :</label><br>
+                <select name="livre" required>
+                    <option value="">-- Choisir --</option>
+                    <?php foreach ($livres as $l): ?>
+                        <option value="<?= $l['CodeLivre'] ?>">
+                            <?= htmlspecialchars($l['Titre']) ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
 
-    <br><br>
+                <br><br>
 
-    <button type="submit" class="btn btn-success">Emprunter</button>
-    <a href="index.php" class="btn btn-secondary">Annuler</a>
-</form>
-
-<?php require_once __DIR__ . '/../partials/footer.php'; ?>
+                <button type="submit" class="btn btn-success">Emprunter</button>
+                <a href="index.php" class="btn btn-secondary">Annuler</a>
+        </form>
+    </div>
+  <?php require_once __DIR__ . '/../partials/footer.php'; ?>

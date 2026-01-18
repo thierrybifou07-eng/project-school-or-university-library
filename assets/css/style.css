@@ -1,11 +1,12 @@
 .table tbody tr {
-  transition: background-color .2s ease, transform .2s ease;
+    transition: background-color .2s ease, transform .2s ease;
 }
 
 .table tbody tr:hover {
-  background-color: #f8f9fa;
-  transform: scale(1.005);
+    background-color: #f8f9fa;
+    transform: scale(1.005);
 }
+
 body {
     background-color: #f8f9fa;
 }
@@ -21,4 +22,91 @@ table tr:hover {
 
 .btn:hover {
     transform: translateY(-1px);
+}
+
+.card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== DASHBOARD PUBLIC ===== */
+
+.dashboard-hero {
+    position: relative;
+    height: 100vh;
+    background: url('../images/library.jpg') center/cover no-repeat;
+}
+
+.dashboard-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.dashboard-title {
+    font-size: 6rem;
+    color: #fff;
+    letter-spacing: 8px;
+    animation: fadeZoom 1.2s ease-out;
+}
+
+.dashboard-subtitle {
+    color: #ddd;
+    margin-top: 10px;
+    font-size: 1.2rem;
+    animation: fadeUp 1.4s ease-out;
+}
+
+.dashboard-actions {
+    margin-top: 40px;
+    animation: fadeUp 1.6s ease-out;
+}
+.fadeUp {
+    animation: fadeUp 1.6s ease forwards;
+}
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeZoom {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.btn {
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, .15);
+}
+
+.books {
+
+    background: url('../images/library_student.jpg') center/cover no-repeat;
+}
+.borrow {
+    background: url('../images/borrow_books.jpg') center/cover no-repeat;
+}
+.students {
+    background: url('../images/student_reading.jpg') center/cover no-repeat;
+}
+.img1 {
+    background: url('../images/library.jpg') cover no-repeat;
 }

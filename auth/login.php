@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/../config/database.php';
-require_once __DIR__ . '/../partials/header.php';
+require_once __DIR__ . '/../partials/public_header.php';
 
 $erreur = '';
 
@@ -20,6 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'username' => $user['nom_utilisateur']
         ];
 
+        set_flash('Connexion réussie', 'success');
         header('Location: ' . BASE_URL . '/');
         exit;
     } else {

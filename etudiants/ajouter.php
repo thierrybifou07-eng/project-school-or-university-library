@@ -1,8 +1,10 @@
 <?php
-require_once __DIR__ . '/../auth/auth_check.php';
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../partials/header.php';
-
+if (!isset($_SESSION['user'])) {
+    header('Location: ' . BASE_URL . '/dashboard.php');
+    exit;
+}
 $erreur = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -24,6 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ':classe' => $classe
         ]);
 
+        set_flash('Étudiant ajouté avec succès', 'success');
         header('Location: index.php');
         exit;
     }
